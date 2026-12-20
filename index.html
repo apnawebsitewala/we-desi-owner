@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>We-Desi Cafe — Owner Login</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#241a10; --muted:#84735e; --muted2:#b3a189;
+  --gold:#b98a3e; --gold2:#c8a15a; --goldlight:#dcbd82; --creamgold:#ecd3a0;
+  --line:rgba(156,122,62,.22); --card:#ffffff; --green:#1f9d63; --red:#bf4230;
+  --espresso:#1d130b; --espresso2:#2b1c0e;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+button{transition:transform .16s ease,box-shadow .25s ease,background .25s ease}
+button:active{transform:scale(.96)}
+body{font-family:'Manrope',system-ui,sans-serif;background:#ece2cf;color:var(--ink)}
+.app{max-width:430px;margin:0 auto;min-height:100vh;min-height:100dvh;background:linear-gradient(180deg,#fcf8f1,#f6efdf);position:relative;box-shadow:0 0 60px rgba(74,52,20,.18)}
+.status{display:flex;justify-content:space-between;align-items:center;padding:14px 22px 4px;font-size:12px;font-weight:800}
+.status .brandmark{font-family:'Playfair Display',serif;font-weight:600;font-size:13px;letter-spacing:.24em;color:var(--gold)}
+main{padding:6px 20px 140px}
+.screen{display:none}
+.screen.active{display:block;animation:up .28s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(16px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes shineSweep{0%,55%{transform:translateX(-240%) skewX(-18deg)}85%,100%{transform:translateX(360%) skewX(-18deg)}}
+.eyebrow{font-size:10px;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.title{font-family:'Playfair Display',serif;font-size:29px;font-weight:600;line-height:1.18;margin-top:8px}
+.title em{font-style:italic;color:var(--gold)}
+.muted{color:var(--muted)}
+.rowhead{display:flex;justify-content:space-between;align-items:center;margin-top:6px}
+.tag{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--gold);border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:999px;text-transform:uppercase}
+/* ---------- LOGIN ---------- */
+.loginwrap{min-height:100dvh;display:flex;flex-direction:column;justify-content:center;padding:34px 26px 60px}
+.logoRing{width:84px;height:84px;margin:0 auto 20px;border-radius:50%;border:1.5px solid var(--gold2);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:42px;font-weight:600;color:var(--gold);background:radial-gradient(circle at 35% 30%,#fffdf8,#f6efdf);box-shadow:inset 0 0 0 5px #fcf8f1,inset 0 0 0 6.5px rgba(200,161,90,.5),0 16px 32px rgba(90,65,30,.16)}
+.loginwrap h1{font-family:'Playfair Display',serif;font-size:34px;font-weight:600;text-align:center;line-height:1.15;margin-top:8px}
+.loginwrap h1 em{color:var(--gold)}
+.loginwrap .lead{font-size:13px;color:var(--muted);text-align:center;line-height:1.65;margin:12px auto 4px;max-width:300px}
+.field{margin-top:18px}
+.field label{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);font-weight:800;margin-bottom:8px}
+.field input{width:100%;background:linear-gradient(135deg,rgba(255,255,255,.85),rgba(255,255,255,.55));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.85);border-radius:16px;color:var(--ink);font-family:inherit;font-size:17px;font-weight:700;letter-spacing:.06em;padding:16px 18px;outline:none;box-shadow:inset 0 1px 0 #fff,0 8px 20px rgba(90,65,30,.1)}
+.field input:focus{border-color:var(--gold2)}
+.otpInput{text-align:center;font-size:24px!important;letter-spacing:.5em!important}
+.demoNote{font-size:11.5px;color:var(--muted2);text-align:center;line-height:1.6;margin-top:14px;background:#faf1dd;border:1px solid var(--line);border-radius:14px;padding:11px 14px}
+.secureRow{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;font-size:10px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2)}
+.backlink{display:block;text-align:center;margin-top:16px;font-size:12px;font-weight:700;color:var(--gold);text-decoration:underline}
+/* ---------- BUTTONS (glass) ---------- */
+.bigbtn{width:100%;margin-top:16px;border:1px solid rgba(255,255,255,.6);cursor:pointer;font-family:inherit;background:linear-gradient(135deg,rgba(228,200,144,.95),rgba(185,138,62,.88));backdrop-filter:blur(10px) saturate(1.6);-webkit-backdrop-filter:blur(10px) saturate(1.6);color:#fff;text-shadow:0 1px 3px rgba(90,58,10,.35);font-weight:800;font-size:14px;letter-spacing:.02em;padding:17px;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -2px 0 rgba(90,58,10,.22),0 16px 32px rgba(185,138,62,.4)}
+.bigbtn:active{transform:scale(.98)}
+.logoutbtn{background:linear-gradient(135deg,rgba(255,255,255,.7),rgba(255,255,255,.35));backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.8);color:var(--gold);font-family:inherit;font-weight:800;font-size:11px;letter-spacing:.08em;padding:10px 15px;border-radius:999px;cursor:pointer;box-shadow:inset 0 1px 0 #fff,0 6px 14px rgba(90,65,30,.12)}
+.wa{flex:none;text-decoration:none;background:linear-gradient(135deg,rgba(74,214,141,.88),rgba(31,168,85,.82));backdrop-filter:blur(8px) saturate(1.5);-webkit-backdrop-filter:blur(8px) saturate(1.5);border:1px solid rgba(255,255,255,.55);color:#fff;font-size:12px;font-weight:800;padding:11px 15px;border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 8px 18px rgba(31,168,85,.35)}
+.bulk{width:100%;margin-top:16px;border:1px solid rgba(255,255,255,.55);cursor:pointer;font-family:inherit;background:linear-gradient(135deg,rgba(74,214,141,.9),rgba(31,168,85,.85));backdrop-filter:blur(10px) saturate(1.5);-webkit-backdrop-filter:blur(10px) saturate(1.5);color:#fff;font-weight:800;font-size:14px;padding:17px;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(10,80,40,.25),0 14px 28px rgba(31,168,85,.35)}
+.bigbtn,.bulk,.wa{position:relative;overflow:hidden}
+.bigbtn::after,.bulk::after,.wa::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.55),transparent);transform:translateX(-240%) skewX(-18deg);transition:transform .65s ease;pointer-events:none}
+.bigbtn:active::after,.bulk:active::after,.wa:active::after{transform:translateX(360%) skewX(-18deg)}
+.bigbtn::after{animation:shineSweep 4.8s ease-in-out infinite}
+/* ---------- OWNER PANELS ---------- */
+.panel{background:var(--card);border:1px solid rgba(156,122,62,.16);border-radius:26px;padding:20px;margin-top:14px;box-shadow:0 12px 28px rgba(90,65,30,.07);animation:rise .55s .04s cubic-bezier(.22,1,.36,1) both}
+.panel h3{font-family:'Playfair Display',serif;font-size:19px;font-weight:600}
+.psub{font-size:11px;color:var(--muted2);margin-top:3px;font-weight:600}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}
+.kpi{background:var(--card);border:1px solid rgba(156,122,62,.16);border-radius:24px;padding:18px;box-shadow:0 12px 28px rgba(90,65,30,.07);animation:rise .5s cubic-bezier(.22,1,.36,1) both}
+.kpi:nth-child(2){animation-delay:.07s}.kpi:nth-child(3){animation-delay:.14s}.kpi:nth-child(4){animation-delay:.21s}
+.kpi .kl{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);font-weight:800}
+.kpi .kv{font-family:'Playfair Display',serif;font-size:28px;font-weight:600;margin-top:6px}
+.kpi .kd{font-size:11px;font-weight:800;margin-top:4px;color:var(--green)}
+.kpi .kd.gold{color:var(--gold)}
+.chart{display:flex;align-items:flex-end;gap:9px;height:112px;margin-top:20px}
+.barwrap{flex:1;display:flex;flex-direction:column;align-items:center;gap:7px;height:100%;justify-content:flex-end}
+.bar{width:100%;max-width:26px;border-radius:8px 8px 4px 4px;background:linear-gradient(180deg,#dcbd82,#9a7a3f);animation:grow .9s cubic-bezier(.22,1,.36,1) both;transform-origin:bottom}
+.barwrap span{font-size:9px;color:var(--muted2);font-weight:800;letter-spacing:.05em}
+.barwrap.today span{color:var(--gold)}
+.toprow{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.toprow:last-child{border-bottom:none}
+.rank{width:27px;height:27px;flex:none;border-radius:50%;background:var(--espresso2);color:var(--creamgold);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:800}
+.toprow .tn{font-size:13.5px;font-weight:700}
+.toprow .tc{font-size:11px;color:var(--muted2)}
+.minibar{flex:1;height:5px;border-radius:99px;background:rgba(43,33,24,.09);overflow:hidden}
+.minibar i{display:block;height:100%;background:linear-gradient(90deg,#9a7a3f,#dcbd82);border-radius:99px}
+.orow{display:flex;gap:12px;padding:13px 0;border-bottom:1px solid var(--line);align-items:center}
+.orow:last-child{border-bottom:none}
+.avatar{width:42px;height:42px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#fff;background:linear-gradient(130deg,#8a5a2b,#5a3a17)}
+.avatar.a2{background:linear-gradient(130deg,#c8a15a,#9a7a3f)}
+.avatar.a3{background:linear-gradient(130deg,#6b4a2a,#3e2c14)}
+.on2{font-size:13.5px;font-weight:700}.osub{font-size:11px;color:var(--muted2);margin-top:1px}
+.oamt{margin-left:auto;text-align:right}
+.oamt b{font-family:'Playfair Display',serif;font-size:16px}
+.oamt span{display:block;font-size:9px;color:var(--gold);font-weight:800;margin-top:2px;letter-spacing:.06em}
+.banner{margin-top:16px;border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center;background:linear-gradient(140deg,rgba(224,108,90,.13),rgba(224,108,90,.05));border:1px solid rgba(224,108,90,.32);animation:rise .55s cubic-bezier(.22,1,.36,1) both}
+.banner .num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--red);line-height:1}
+.banner p{font-size:12px;color:#8a5646;line-height:1.55}
+.banner p b{color:#40231b}
+.crow{display:flex;gap:11px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.crow:last-child{border-bottom:none}
+.days{font-size:10px;font-weight:800;color:var(--red);background:rgba(224,108,90,.12);border:1px solid rgba(224,108,90,.3);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.syncnote{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.65;margin-top:16px;background:#fff;border:1px dashed var(--gold2);border-radius:16px;padding:13px 16px}
+/* ---------- NAV ---------- */
+nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(402px,calc(100% - 28px));z-index:30;background:linear-gradient(140deg,rgba(46,32,18,.88),rgba(29,19,11,.84));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(236,211,160,.3);border-radius:28px;padding:8px;display:flex;box-shadow:0 22px 44px rgba(29,19,11,.45)}
+.navbtn{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;color:#8a7963;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.06em;transition:.2s}
+.navbtn svg{width:20px;height:20px}
+.navbtn.on{color:var(--creamgold);background:linear-gradient(135deg,rgba(220,189,130,.28),rgba(185,138,62,.14));box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 0 1px rgba(236,211,160,.16)}
+/* ---------- TOAST ---------- */
+.toast{position:fixed;top:calc(14px + env(safe-area-inset-top));left:50%;transform:translate(-50%,-14px);z-index:60;background:var(--espresso);color:#f7efdd;border:1px solid rgba(236,211,160,.4);border-radius:18px;padding:14px 19px;font-size:13px;font-weight:700;display:flex;gap:10px;align-items:center;box-shadow:0 18px 38px rgba(29,19,11,.45);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.34,1.4,.64,1),opacity .3s ease;max-width:88vw;width:max-content}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast .tick{width:22px;height:22px;flex:none;border-radius:50%;background:var(--green);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ================= LOGIN ================= -->
+  <div id="loginScreen">
+    <div class="loginwrap">
+      <div class="logoRing">A</div>
+      <div class="eyebrow" style="text-align:center">We-Desi Cafe · Owner Only</div>
+      <h1>Namaste,<br><em>Owner ji</em></h1>
+      <p class="lead">Dashboard aur gayab customers ki list dekhne ke liye login karo. Ye website sirf cafe owner ke liye hai — customer ise nahi dekh sakta.</p>
+
+      <div id="phoneBox">
+        <div class="field">
+          <label>Mobile Number</label>
+          <input id="ownerPhone" type="tel" inputmode="numeric" placeholder="98765 43210" autocomplete="off">
+        </div>
+        <button class="bigbtn" id="sendOtpBtn">OTP Bhejo →</button>
+      </div>
+
+      <div id="otpBox" style="display:none">
+        <div class="field">
+          <label>OTP Daalo</label>
+          <input id="ownerOtp" class="otpInput" type="text" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
+        </div>
+        <button class="bigbtn" id="verifyBtn">Login Karo →</button>
+        <p class="demoNote">Demo mode: OTP mein <b>koi bhi 4 number</b> daal do, login ho jayega.<br>Asli system mein OTP SMS par aayega.</p>
+      </div>
+
+      <div class="secureRow">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+        Sirf Owner ke liye · Secure Login
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= OWNER APP ================= -->
+  <div id="ownerApp" style="display:none">
+    <div class="status"><span id="clock">9:41</span><span class="brandmark">WE-DESI CAFE</span><span>5G ▂▄▅</span></div>
+    <main>
+      <section class="screen active" id="screen-dashboard">
+        <div class="rowhead">
+          <span class="eyebrow">Owner Dashboard</span>
+          <button class="logoutbtn" id="logoutBtn" type="button">LOGOUT</button>
+        </div>
+        <h2 class="title">Namaste,<br><em>Owner ji</em></h2>
+        <div class="kpis">
+          <div class="kpi"><div class="kl">Aaj ki Kamai</div><div class="kv" id="kpiRevenue">₹12,480</div><div class="kd">▲ 18% kal se zyada</div></div>
+          <div class="kpi"><div class="kl">Aaj ke Orders</div><div class="kv" id="kpiOrders">64</div><div class="kd">▲ 9 naye orders</div></div>
+          <div class="kpi"><div class="kl">Repeat Customers</div><div class="kv">38%</div><div class="kd gold">Stamp card se aaye</div></div>
+          <div class="kpi"><div class="kl">Google Rating</div><div class="kv">4.8 ★</div><div class="kd">▲ 0.2 is mahine</div></div>
+        </div>
+        <div class="panel"><h3>Is Hafte ki Kamai</h3><p class="psub">Roz ki total sales (₹)</p><div class="chart" id="weekChart"></div></div>
+        <div class="panel"><h3>Sabse Zyada Bikne Wali Items</h3><p class="psub">Is hafte</p>
+          <div class="toprow"><span class="rank">1</span><div><div class="tn">Masala Dosa</div><div class="tc">142 plates</div></div><div class="minibar"><i style="width:100%"></i></div></div>
+          <div class="toprow"><span class="rank">2</span><div><div class="tn">Crispy Corn</div><div class="tc">118 plates</div></div><div class="minibar"><i style="width:83%"></i></div></div>
+          <div class="toprow"><span class="rank">3</span><div><div class="tn">Oreo Shake</div><div class="tc">96 shakes</div></div><div class="minibar"><i style="width:68%"></i></div></div>
+        </div>
+        <div class="panel"><h3>Live Orders</h3><p class="psub">Customer app se order karega to yahi dikhega</p><div id="recentOrders" style="margin-top:6px"></div></div>
+        <p class="syncnote">Demo note: abhi owner aur customer site ka data alag-alag dikhta hai kyunki ye demo hai. Asli system mein dono <b>ek hi database</b> se judenge — customer order karega to yahan live dikhega.</p>
+      </section>
+
+      <section class="screen" id="screen-comeback">
+        <div class="rowhead">
+          <span class="eyebrow">Owner · Come Back List</span>
+          <span class="tag">WhatsApp Offer</span>
+        </div>
+        <h2 class="title">Gayab Customers<br><em>Wapas Bulayein</em></h2>
+        <div class="banner"><div class="num">34</div><p><b>customers 21+ din se nahi aaye.</b><br>1 tap mein sabko WhatsApp offer bhejo.</p></div>
+        <div class="panel">
+          <h3>Gayab Customers</h3>
+          <p class="psub" id="inactiveSub"></p>
+          <div id="customerList" style="margin-top:6px"></div>
+        </div>
+        <button class="bulk" id="bulkBtn">Sabko WhatsApp Offer Bhejo (34)</button>
+        <p class="muted" style="font-size:11px;text-align:center;margin-top:11px;line-height:1.65">Example: “Namaste Priya, We-Desi Cafe ki taraf se aapke liye<br>ek FREE Masala Dosa — code WEDESI5. Miss you!”</p>
+      </section>
+    </main>
+
+    <nav>
+      <button class="navbtn on" data-screen="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20v-7M12 20V6M19 20v-10"/></svg>Dashboard</button>
+      <button class="navbtn" data-screen="comeback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10.5h7M8.5 13.5h4"/></svg>ComeBack</button>
+    </nav>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span class="tick">✓</span><span id="toastText"></span></div>
+
+<script>
+var CUSTOMERS=[
+ {name:'Priya Sharma',phone:'919876543210',days:28,stamps:3,item:'Crispy Corn',cls:''},
+ {name:'Rahul Verma',phone:'919812345678',days:35,stamps:2,item:'Masala Dosa',cls:'a2'},
+ {name:'Sneha Iyer',phone:'919900112233',days:24,stamps:4,item:'Oreo Shake',cls:'a3'},
+ {name:'Kabir Singh',phone:'919767856543',days:47,stamps:1,item:'Vada Pav',cls:''}
+];
+var liveOrders=[
+ {name:'Ananya Gupta',init:'AG',sub:'Crispy Corn · Table 02',amt:280,tag:'2 MIN AGO',cls:'a3'},
+ {name:'Vihaan Patel',init:'VP',sub:'2× Cappuccino · Table 05',amt:480,tag:'6 MIN AGO',cls:'a2'},
+ {name:'Meera Joshi',init:'MJ',sub:'Pav Bhaji · Table 09',amt:350,tag:'11 MIN AGO',cls:''}
+];
+function $(id){return document.getElementById(id)}
+function inr(n){return '₹'+n.toLocaleString('en-IN')}
+function initials(n){return n.split(' ').map(function(w){return w[0]}).slice(0,2).join('').toUpperCase()}
+var toastTimer;
+function toast(msg){$('toastText').textContent=msg;$('toast').className='toast show';clearTimeout(toastTimer);toastTimer=setTimeout(function(){$('toast').className='toast'},3200)}
+function tickClock(){var d=new Date(),h=d.getHours()%12;if(h===0)h=12;var c=$('clock');if(c)c.textContent=h+':'+('0'+d.getMinutes()).slice(-2)}
+tickClock();setInterval(tickClock,30000);
+
+/* ---------- LOGIN FLOW ---------- */
+function isLoggedIn(){try{return sessionStorage.getItem('aurelOwner')==='1'}catch(e){return false}}
+function setLogged(v){try{if(v){sessionStorage.setItem('aurelOwner','1')}else{sessionStorage.removeItem('aurelOwner')}}catch(e){}}
+function showApp(){
+ $('loginScreen').style.display='none';
+ $('ownerApp').style.display='block';
+ go('dashboard');
+}
+$('sendOtpBtn').addEventListener('click',function(){
+ var phone=$('ownerPhone').value.replace(/\D/g,'');
+ if(phone.length<10){toast('Sahi mobile number daalo — OTP usi par aayega.');return}
+ $('phoneBox').style.display='none';
+ $('otpBox').style.display='block';
+ toast('OTP bhej diya gaya (demo). Koi bhi 4 number daal do.');
+ var otp=$('ownerOtp'); if(otp) otp.focus();
+});
+$('verifyBtn').addEventListener('click',function(){
+ var otp=$('ownerOtp').value.replace(/\D/g,'');
+ if(otp.length!==4){toast('4 number ka OTP daalo.');return}
+ setLogged(true);
+ toast('Login ho gaya. Welcome, Owner ji!');
+ showApp();
+});
+$('ownerOtp').addEventListener('keydown',function(e){if(e.key==='Enter')$('verifyBtn').click()});
+$('ownerPhone').addEventListener('keydown',function(e){if(e.key==='Enter')$('sendOtpBtn').click()});
+$('logoutBtn').addEventListener('click',function(){
+ setLogged(false);
+ toast('Logout ho gaya. Phir milenge, Owner ji!');
+ location.reload();
+});
+
+/* ---------- NAV ---------- */
+function go(screen){
+ var screens=document.querySelectorAll('.screen');for(var i=0;i<screens.length;i++)screens[i].className='screen';
+ $('screen-'+screen).className='screen active';
+ var btns=document.querySelectorAll('.navbtn');for(var j=0;j<btns.length;j++){btns[j].classList.toggle('on',btns[j].dataset.screen===screen)}
+ window.scrollTo(0,0);
+}
+var navBtns=document.querySelectorAll('.navbtn');
+for(var i=0;i<navBtns.length;i++){navBtns[i].addEventListener('click',function(){go(this.dataset.screen)})}
+
+/* ---------- DASHBOARD ---------- */
+function renderLiveOrders(){
+ $('recentOrders').innerHTML=liveOrders.slice(0,5).map(function(o){
+  return '<div class="orow"><div class="avatar '+o.cls+'">'+o.init+'</div><div><div class="on2">'+o.name+'</div><div class="osub">'+o.sub+'</div></div><div class="oamt"><b>'+inr(o.amt)+'</b><span>'+o.tag+'</span></div></div>';
+ }).join('');
+}
+var WEEK=[{d:'MON',v:8200},{d:'TUE',v:9100},{d:'WED',v:7800},{d:'THU',v:10400},{d:'FRI',v:11800},{d:'SAT',v:13900},{d:'TODAY',v:12480}];
+function renderChart(){
+ var max=0;WEEK.forEach(function(w){if(w.v>max)max=w.v});
+ $('weekChart').innerHTML=WEEK.map(function(w,i){
+  return '<div class="barwrap'+(i===WEEK.length-1?' today':'')+'"><div class="bar" style="height:'+Math.round(w.v/max*100)+'%;animation-delay:'+(i*80)+'ms"></div><span>'+w.d+'</span></div>';
+ }).join('');
+}
+
+/* ---------- COME BACK ---------- */
+function renderCustomers(){
+ $('inactiveSub').textContent=CUSTOMERS.length+' customers 21+ din se gayab';
+ $('customerList').innerHTML=CUSTOMERS.map(function(c){
+  var msg=encodeURIComponent('Namaste '+c.name.split(' ')[0]+', We-Desi Cafe ki taraf se aapke liye ek FREE Masala Dosa — code WEDESI5. Aapko miss kar rahe hain!');
+  return '<div class="crow"><div class="avatar '+c.cls+'">'+initials(c.name)+'</div><div style="flex:1;min-width:0"><div class="on2">'+c.name+'</div><div class="osub">'+c.stamps+' stamps · last: '+c.item+'</div></div><span class="days">'+c.days+' din gayab</span><a class="wa" href="https://wa.me/'+c.phone+'?text='+msg+'" target="_blank" rel="noopener">WhatsApp</a></div>';
+ }).join('');
+}
+$('bulkBtn').addEventListener('click',function(){
+ var btn=this,original=btn.textContent;
+ btn.disabled=true;btn.textContent='WhatsApp bhej rahe hain...';
+ setTimeout(function(){btn.disabled=false;btn.textContent=original;toast('34 offers bhej diye! Kal kitne wapas aate hain, kal Dashboard mein dikhega.')},1400);
+});
+
+renderLiveOrders();renderChart();renderCustomers();
+if(isLoggedIn()){showApp()}
+</script>
+</body>
+</html>
