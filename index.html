@@ -146,6 +146,7 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(sa
       </div>
       <button class="bigbtn" id="passLoginBtn">Login Karo →</button>
       <p class="demoNote">Demo password: <b>1234</b> daal do, login ho jayega.<br>Asli system mein owner apna password rakhega — OTP wala kharcha nahi hoga, bilkul free.</p>
+      <button type="button" id="passResetDemo" style="display:block;margin:12px auto 0;background:none;border:none;color:var(--gold);font-family:inherit;font-size:12px;font-weight:700;text-decoration:underline;cursor:pointer">Demo password bhool gaye? Wapas 1234 kar do</button>
 
       <div class="secureRow">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -161,9 +162,21 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(sa
       <section class="screen active" id="screen-dashboard">
         <div class="rowhead">
           <span class="eyebrow">Owner Dashboard</span>
-          <button class="logoutbtn" id="logoutBtn" type="button">LOGOUT</button>
+          <div style="display:flex;gap:8px">
+            <button class="logoutbtn" id="passBtn" type="button">PASSWORD BADLO</button>
+            <button class="logoutbtn" id="logoutBtn" type="button">LOGOUT</button>
+          </div>
         </div>
         <h2 class="title">Namaste,<br><em>Owner ji</em></h2>
+        <div class="panel" id="passPanel" style="display:none">
+          <h3>Password Badlo</h3>
+          <p class="psub">Naya password rakho — agli baar usi se login hoga</p>
+          <div class="field"><label>Purana Password</label><input id="passOld" type="password" placeholder="••••••••" autocomplete="off"></div>
+          <div class="field"><label>Naya Password</label><input id="passNew" type="password" placeholder="Kam se kam 4 akshar" autocomplete="off"></div>
+          <div class="field"><label>Naya Password Dobara Likho</label><input id="passNew2" type="password" placeholder="Dobara wahi password" autocomplete="off"></div>
+          <button class="bigbtn" id="passChangeBtn">Password Badal Do →</button>
+          <p class="demoNote">Demo me password isi phone me save hoga. Asli system me server par surakshit save hoga.</p>
+        </div>
         <div class="kpis">
           <div class="kpi"><div class="kl">Aaj ki Kamai</div><div class="kv" id="kpiRevenue">₹12,480</div><div class="kd">▲ 18% kal se zyada</div></div>
           <div class="kpi"><div class="kl">Aaj ke Orders</div><div class="kv" id="kpiOrders">64</div><div class="kd">▲ 9 naye orders</div></div>
@@ -256,12 +269,32 @@ function showApp(){
  $('ownerApp').style.display='block';
  go('dashboard');
 }
+function getOwnerPass(){try{return localStorage.getItem('wedesiOwnerPass')||'1234'}catch(e){return '1234'}}
+function setOwnerPass(v){try{localStorage.setItem('wedesiOwnerPass',v)}catch(e){}}
 $('passLoginBtn').addEventListener('click',function(){
  var pw=$('ownerPass').value.trim();
- if(pw==='1234'){setLogged(true);toast('Login ho gaya. Welcome, Owner ji!');showApp();}
- else{toast('Galat password. Demo password 1234 hai.');}
+ if(pw===getOwnerPass()){setLogged(true);toast('Login ho gaya. Welcome, Owner ji!');showApp();}
+ else{toast('Galat password. Dobara try karo.');}
 });
 $('ownerPass').addEventListener('keydown',function(e){if(e.key==='Enter')$('passLoginBtn').click()});
+$('passResetDemo').addEventListener('click',function(){
+ try{localStorage.removeItem('wedesiOwnerPass')}catch(e){}
+ toast('Demo password reset ho gaya — ab 1234 chalega.');
+});
+$('passBtn').addEventListener('click',function(){
+ var p=$('passPanel');
+ p.style.display=(p.style.display==='none'||p.style.display==='')?'block':'none';
+});
+$('passChangeBtn').addEventListener('click',function(){
+ var old=$('passOld').value.trim(),nw=$('passNew').value.trim(),nw2=$('passNew2').value.trim();
+ if(old!==getOwnerPass()){toast('Purana password galat hai.');return}
+ if(nw.length<4){toast('Naya password kam se kam 4 akshar ka rakho.');return}
+ if(nw!==nw2){toast('Naya password dono jagah same likho.');return}
+ setOwnerPass(nw);
+ $('passOld').value='';$('passNew').value='';$('passNew2').value='';
+ $('passPanel').style.display='none';
+ toast('Password badal gaya! Agli baar naye password se login hoga.');
+});
 $('logoutBtn').addEventListener('click',function(){
  setLogged(false);
  toast('Logout ho gaya. Phir milenge, Owner ji!');
