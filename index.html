@@ -98,6 +98,25 @@ main{padding:6px 20px 140px}
 .crow:last-child{border-bottom:none}
 .days{font-size:10px;font-weight:800;color:var(--red);background:rgba(224,108,90,.12);border:1px solid rgba(224,108,90,.3);padding:4px 8px;border-radius:999px;white-space:nowrap}
 .syncnote{font-size:11.5px;color:var(--muted);text-align:center;line-height:1.65;margin-top:16px;background:#fff;border:1px dashed var(--gold2);border-radius:16px;padding:13px 16px}
+/* ---------- AUTO REMINDER ---------- */
+.switch{position:relative;width:58px;height:32px;flex:none}
+.switch input{opacity:0;width:0;height:0;position:absolute}
+.slider{position:absolute;cursor:pointer;inset:0;background:#d9c9a8;border-radius:999px;transition:.3s;border:1px solid rgba(255,255,255,.85);box-shadow:inset 0 1px 0 #fff,0 4px 10px rgba(90,65,30,.15)}
+.slider:before{content:'';position:absolute;width:24px;height:24px;left:4px;top:3px;background:#fff;border-radius:50%;transition:.3s;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.switch input:checked + .slider{background:linear-gradient(135deg,#3ad67f,#1fa855)}
+.switch input:checked + .slider:before{transform:translateX(26px)}
+.arstats{display:flex;gap:10px;margin-top:14px}
+.arstat{flex:1;background:#faf6ec;border:1px solid var(--line);border-radius:16px;padding:13px 8px;text-align:center}
+.arstat .n{font-family:'Playfair Display',serif;font-size:22px;font-weight:600}
+.arstat .l{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted2);font-weight:800;margin-top:3px}
+.rlog{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.rlog:last-child{border-bottom:none}
+.rlog .rt{font-size:11px;color:var(--muted2);font-weight:800;width:66px;flex:none;padding-top:2px}
+.rlog .rm{flex:1;font-size:13px;line-height:1.5}
+.rchip{font-size:9.5px;font-weight:800;letter-spacing:.08em;padding:6px 10px;border-radius:999px;text-transform:uppercase;white-space:nowrap}
+.rchip.sent{color:#8a6a24;background:rgba(200,161,90,.16);border:1px solid rgba(200,161,90,.45)}
+.rchip.ok{color:#157347;background:rgba(31,157,99,.13);border:1px solid rgba(31,157,99,.4)}
+.rchip.sched{color:#6b5426;background:#faf1dd;border:1px dashed var(--gold2)}
 /* ---------- NAV ---------- */
 nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(safe-area-inset-bottom));width:min(402px,calc(100% - 28px));z-index:30;background:linear-gradient(140deg,rgba(46,32,18,.88),rgba(29,19,11,.84));backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border:1px solid rgba(236,211,160,.3);border-radius:28px;padding:8px;display:flex;box-shadow:0 22px 44px rgba(29,19,11,.45)}
 .navbtn{flex:1;background:none;border:none;cursor:pointer;font-family:inherit;color:#8a7963;display:flex;flex-direction:column;align-items:center;gap:3px;padding:9px 2px 7px;border-radius:20px;font-size:10px;font-weight:800;letter-spacing:.06em;transition:.2s}
@@ -177,6 +196,23 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(sa
           <span class="tag">WhatsApp Offer</span>
         </div>
         <h2 class="title">Gayab Customers<br><em>Wapas Bulayein</em></h2>
+        <div class="panel">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+            <div>
+              <div class="eyebrow">Auto Reminder</div>
+              <h3 style="margin-top:6px">System khud WhatsApp bhejega</h3>
+              <p class="psub" id="arStatusText">ON hai — roz subah 9 baje automatic chalega</p>
+            </div>
+            <label class="switch"><input type="checkbox" id="arToggle" checked><span class="slider"></span></label>
+          </div>
+          <div class="arstats">
+            <div class="arstat"><div class="n" id="arSent">34</div><div class="l">Reminder Bheje</div></div>
+            <div class="arstat"><div class="n" id="arReturned">9</div><div class="l">Wapas Aaye</div></div>
+            <div class="arstat"><div class="n" id="arRevenue">₹2,340</div><div class="l">Unse Kamai</div></div>
+          </div>
+          <p class="psub" id="arLastRun" style="margin-top:12px">Aakhri run: Aaj subah 9:00 baje · Agla run: Kal subah 9:00 baje</p>
+          <button class="bulk" id="arDemoBtn" type="button">Abhi Reminder Bhejo (Demo)</button>
+        </div>
         <div class="banner"><div class="num">34</div><p><b>customers 21+ din se nahi aaye.</b><br>1 tap mein sabko WhatsApp offer bhejo.</p></div>
         <div class="panel">
           <h3>Gayab Customers</h3>
@@ -184,6 +220,11 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(sa
           <div id="customerList" style="margin-top:6px"></div>
         </div>
         <button class="bulk" id="bulkBtn">Sabko WhatsApp Offer Bhejo (34)</button>
+        <div class="panel">
+          <h3>Reminder History</h3>
+          <p class="psub">Kisko reminder gaya, kaun wapas aaya — sab yahan dikhega</p>
+          <div id="remLog" style="margin-top:8px"></div>
+        </div>
         <p class="muted" style="font-size:11px;text-align:center;margin-top:11px;line-height:1.65">Example: “Namaste Priya, We-Desi Cafe ki taraf se aapke liye<br>ek FREE Masala Dosa — code WEDESI5. Miss you!”</p>
       </section>
     </main>
@@ -277,7 +318,7 @@ function renderCustomers(){
  $('inactiveSub').textContent=CUSTOMERS.length+' customers 21+ din se gayab';
  $('customerList').innerHTML=CUSTOMERS.map(function(c){
   var msg=encodeURIComponent('Namaste '+c.name.split(' ')[0]+', We-Desi Cafe ki taraf se aapke liye ek FREE Masala Dosa — code WEDESI5. Aapko miss kar rahe hain!');
-  return '<div class="crow"><div class="avatar '+c.cls+'">'+initials(c.name)+'</div><div style="flex:1;min-width:0"><div class="on2">'+c.name+'</div><div class="osub">'+c.stamps+' stamps · last: '+c.item+'</div></div><span class="days">'+c.days+' din gayab</span><a class="wa" href="https://wa.me/'+c.phone+'?text='+msg+'" target="_blank" rel="noopener">WhatsApp</a></div>';
+  return '<div class="crow"><div class="avatar '+c.cls+'">'+initials(c.name)+'</div><div style="flex:1;min-width:0"><div class="on2">'+c.name+'</div><div class="osub">'+c.stamps+' stamps · last: '+c.item+(remindedSet[c.name]?' · <span style="color:#157347;font-weight:800">Reminder gaya ✓</span>':'')+'</div></div><span class="days">'+c.days+' din gayab</span><a class="wa" href="https://wa.me/'+c.phone+'?text='+msg+'" target="_blank" rel="noopener">WhatsApp</a></div>';
  }).join('');
 }
 $('bulkBtn').addEventListener('click',function(){
@@ -286,6 +327,40 @@ $('bulkBtn').addEventListener('click',function(){
  setTimeout(function(){btn.disabled=false;btn.textContent=original;toast('34 offers bhej diye! Kal kitne wapas aate hain, kal Dashboard mein dikhega.')},1400);
 });
 
+/* ---------- AUTO REMINDER (DEMO) ---------- */
+var remindedSet={},arOn=true,arSentN=34,arQueue=['Priya Sharma','Sneha Iyer','Kabir Singh'],arQi=0;
+var REM_LOG=[
+ {time:'Kal',name:'Sneha Iyer',desc:'Reminder dekh kar wapas aayi — Masala Dosa order kiya',chip:'ok',label:'Wapas Aaya'},
+ {time:'Kal',name:'Rahul Verma',desc:'WhatsApp offer bheja gaya (FREE Masala Dosa, code WEDESI5)',chip:'sent',label:'Bheja Gaya'},
+ {time:'2 din pehle',name:'Priya Sharma',desc:'WhatsApp offer bheja gaya (FREE Masala Dosa, code WEDESI5)',chip:'sent',label:'Bheja Gaya'},
+ {time:'Kal subah',name:'Kabir Singh',desc:'Kal subah 9 baje automatic reminder jayega',chip:'sched',label:'Scheduled'}
+];
+function renderRemLog(){
+ $('remLog').innerHTML=REM_LOG.map(function(l){return '<div class="rlog"><div class="rt">'+l.time+'</div><div class="rm"><b>'+l.name+'</b> — '+l.desc+'</div><span class="rchip '+l.chip+'">'+l.label+'</span></div>'}).join('');
+}
+$('arToggle').addEventListener('change',function(){
+ arOn=this.checked;
+ $('arStatusText').textContent=arOn?'ON hai — roz subah 9 baje automatic chalega':'BAND hai — koi reminder nahi jayega';
+ $('arDemoBtn').disabled=!arOn;
+ $('arDemoBtn').style.opacity=arOn?'1':'0.45';
+ toast(arOn?'Auto Reminder ON kar diya hai.':'Auto Reminder band kar diya hai.');
+});
+$('arDemoBtn').addEventListener('click',function(){
+ if(!arOn){toast('Auto Reminder band hai — pehle switch ON karo.');return}
+ var btn=this,original=btn.textContent;
+ btn.disabled=true;btn.textContent='WhatsApp Bhej Raha Hai...';
+ setTimeout(function(){
+   btn.disabled=false;btn.textContent=original;
+   var name=arQueue[arQi%arQueue.length];arQi++;
+   remindedSet[name]=true;
+   arSentN++;$('arSent').textContent=arSentN;
+   REM_LOG.unshift({time:'Abhi-abhi',name:name,desc:'WhatsApp offer bheja gaya (FREE Masala Dosa, code WEDESI5)',chip:'sent',label:'Bheja Gaya'});
+   renderRemLog();renderCustomers();
+   $('arLastRun').textContent='Aakhri run: Abhi-abhi (Demo) · Agla run: Kal subah 9:00 baje';
+   toast('Reminder bhej diya gaya — '+name+' ko WhatsApp par.');
+ },1100);
+});
+renderRemLog();
 renderLiveOrders();renderChart();renderCustomers();
 if(isLoggedIn()){showApp()}
 </script>
