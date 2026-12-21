@@ -135,27 +135,17 @@ nav{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(12px + env(sa
   <!-- ================= LOGIN ================= -->
   <div id="loginScreen">
     <div class="loginwrap">
-      <div class="logoRing">A</div>
+      <div class="logoRing">W</div>
       <div class="eyebrow" style="text-align:center">We-Desi Cafe · Owner Only</div>
       <h1>Namaste,<br><em>Owner ji</em></h1>
       <p class="lead">Dashboard aur gayab customers ki list dekhne ke liye login karo. Ye website sirf cafe owner ke liye hai — customer ise nahi dekh sakta.</p>
 
-      <div id="phoneBox">
-        <div class="field">
-          <label>Mobile Number</label>
-          <input id="ownerPhone" type="tel" inputmode="numeric" placeholder="98765 43210" autocomplete="off">
-        </div>
-        <button class="bigbtn" id="sendOtpBtn">OTP Bhejo →</button>
+      <div class="field">
+        <label>Owner Password</label>
+        <input id="ownerPass" type="password" placeholder="••••••••" autocomplete="off">
       </div>
-
-      <div id="otpBox" style="display:none">
-        <div class="field">
-          <label>OTP Daalo</label>
-          <input id="ownerOtp" class="otpInput" type="text" inputmode="numeric" maxlength="4" placeholder="••••" autocomplete="off">
-        </div>
-        <button class="bigbtn" id="verifyBtn">Login Karo →</button>
-        <p class="demoNote">Demo mode: OTP mein <b>koi bhi 4 number</b> daal do, login ho jayega.<br>Asli system mein OTP SMS par aayega.</p>
-      </div>
+      <button class="bigbtn" id="passLoginBtn">Login Karo →</button>
+      <p class="demoNote">Demo password: <b>1234</b> daal do, login ho jayega.<br>Asli system mein owner apna password rakhega — OTP wala kharcha nahi hoga, bilkul free.</p>
 
       <div class="secureRow">
         <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
@@ -266,23 +256,12 @@ function showApp(){
  $('ownerApp').style.display='block';
  go('dashboard');
 }
-$('sendOtpBtn').addEventListener('click',function(){
- var phone=$('ownerPhone').value.replace(/\D/g,'');
- if(phone.length<10){toast('Sahi mobile number daalo — OTP usi par aayega.');return}
- $('phoneBox').style.display='none';
- $('otpBox').style.display='block';
- toast('OTP bhej diya gaya (demo). Koi bhi 4 number daal do.');
- var otp=$('ownerOtp'); if(otp) otp.focus();
+$('passLoginBtn').addEventListener('click',function(){
+ var pw=$('ownerPass').value.trim();
+ if(pw==='1234'){setLogged(true);toast('Login ho gaya. Welcome, Owner ji!');showApp();}
+ else{toast('Galat password. Demo password 1234 hai.');}
 });
-$('verifyBtn').addEventListener('click',function(){
- var otp=$('ownerOtp').value.replace(/\D/g,'');
- if(otp.length!==4){toast('4 number ka OTP daalo.');return}
- setLogged(true);
- toast('Login ho gaya. Welcome, Owner ji!');
- showApp();
-});
-$('ownerOtp').addEventListener('keydown',function(e){if(e.key==='Enter')$('verifyBtn').click()});
-$('ownerPhone').addEventListener('keydown',function(e){if(e.key==='Enter')$('sendOtpBtn').click()});
+$('ownerPass').addEventListener('keydown',function(e){if(e.key==='Enter')$('passLoginBtn').click()});
 $('logoutBtn').addEventListener('click',function(){
  setLogged(false);
  toast('Logout ho gaya. Phir milenge, Owner ji!');
